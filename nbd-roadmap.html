@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBD Group — Road Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D42B2B;
+    --red-hot: #FF3B3B;
+    --black: #111;
+    --off-white: #fff;
+    --gray: #F5F5F5;
+    --gray-mid: #E0E0E0;
+    --gray-line: #E0E0E0;
+    --text-muted: #999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #fff;
+    color: var(--black);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1e1e1e;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--black);
+  }
+  .logo span { color: var(--red); }
+
+  .nav-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(8rem, 20vw, 18rem);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px #e8e8e8;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--red);
+    margin: 1.5rem 0;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gray-line);
+  }
+
+  /* ── RED LINE ── */
+  .red-bar {
+    height: 3px;
+    background: var(--red);
+    width: 100%;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 6rem 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-line);
+  }
+
+  /* ── PHASES ── */
+  .phases {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0 4rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--gray-line);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .phase.visible { opacity: 1; transform: translateY(0); }
+
+  .phase:first-child { border-top: 1px solid var(--gray-line); }
+
+  .phase-meta {
+    padding-top: 0.25rem;
+  }
+
+  .phase-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px #ddd;
+    transition: color 0.3s, -webkit-text-stroke 0.3s;
+    margin-bottom: 0.5rem;
+  }
+
+  .phase:hover .phase-num {
+    color: var(--red);
+    -webkit-text-stroke: 1px var(--red);
+  }
+
+  .phase-period {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .phase-content {}
+
+  .phase-title-main {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .phase-subtitle {
+    font-size: 0.8rem;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: #F9F9F9;
+    border: 1px solid #EBEBEB;
+    border-right: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .task:hover {
+    border-right-color: var(--red);
+    background: #F0F0F0;
+  }
+
+  .task-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .task-text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .outputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .output-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 0.3rem 0.75rem;
+    opacity: 0.7;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--gray-line);
+    border-bottom: 1px solid var(--gray-line);
+    margin: 0 3rem;
+  }
+
+  .stat {
+    padding: 2.5rem 2rem;
+    border-left: 1px solid var(--gray-line);
+  }
+  .stat:last-child { border-left: none; }
+
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 8rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'NBD';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(10rem, 28vw, 22rem);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px #ebebeb;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .cta-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+
+  .cta-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover {
+    background: var(--red-hot);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--gray-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+  .footer-logo span { color: var(--red); }
+
+  .footer-note {
+    font-size: 0.7rem;
+    color: #444;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow  { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero-title    { animation: fadeUp 0.6s ease 0.4s both; }
+  .hero-divider  { animation: fadeUp 0.6s ease 0.55s both; }
+  .hero-sub      { animation: fadeUp 0.6s ease 0.65s both; }
+  .scroll-hint   { animation: fadeUp 0.6s ease 0.8s both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header { padding: 1rem 1.5rem; }
+    .hero  { padding: 0 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); margin: 0 1.5rem; }
+    .stat:nth-child(2) { border-left: none; }
+    .phase { grid-template-columns: 1fr; gap: 1rem; }
+    .phase-num { font-size: 2.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .scroll-hint { left: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .phase { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NBD<span>.</span>GROUP</div>
+  <div class="nav-tag">Road Map · ۱۴۰۴</div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg-text">NBD</div>
+  <p class="hero-eyebrow">Gooloop Studio · پروپوزال استراتژیک</p>
+  <h1 class="hero-title">
+    سه برند.<br>
+    یک <em>هویت.</em><br>
+    یک انقلاب.
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">رودمپ ۶ ماهه برای تبدیل NBD Group به قوی‌ترین برند غذایی شیراز — از هویت بصری تا فستیوال، از KOL تا CRM.</p>
+  <div class="scroll-hint">پایین بیا</div>
+</div>
+
+<div class="red-bar"></div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">۳</div>
+    <div class="stat-label">برند زیرمجموعه</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">۶</div>
+    <div class="stat-label">ماه اجرا</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">۵</div>
+    <div class="stat-label">فاز کلیدی</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">پتانسیل رشد</div>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">مراحل اجرا</div>
+
+  <div class="phases">
+
+    <!-- فاز ۱ -->
+    <div class="phase">
+      <div class="phase-meta">
+        <div class="phase-num">۰۱</div>
+        <div class="phase-period">ماه اول</div>
+      </div>
+      <div class="phase-content">
+        <h2 class="phase-title-main">ساخت پایه</h2>
+        <div class="phase-subtitle">هویت · محتوا · حضور</div>
+        <div class="tasks">
+          <div class="task"><div class="task-dot"></div><div class="task-text">طراحی کامل هویت بصری NBD Group — لوگو، رنگ، فونت، گایدلاین</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">عکاسی حرفه‌ای از هر سه رستوران — غذا، فضا، تیم</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">ساخت ویدیوی معرفی NBD Group — داستان سه برند زیر یک چتر</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">راه‌اندازی پیج NBD Group — هایلایت، بیو، اولین پست‌ها</div></div>
+        </div>
+        <div class="outputs">
+          <span class="output-tag">هویت بصری کامل</span>
+          <span class="output-tag">پیج آماده</span>
+          <span class="output-tag">ویدیو معرفی</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- فاز ۲ -->
+    <div class="phase">
+      <div class="phase-meta">
+        <div class="phase-num">۰۲</div>
+        <div class="phase-period">ماه ۱ و ۲</div>
+      </div>
+      <div class="phase-content">
+        <h2 class="phase-title-main">KOL Seeding</h2>
+        <div class="phase-subtitle">معرفی آروم · اعتبارسازی</div>
+        <div class="tasks">
+          <div class="task"><div class="task-dot"></div><div class="task-text">لیست‌سازی افراد تأثیرگذار شیراز — پزشک، معمار، کافه‌دار، ورزشکار</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">ارسال دعوت‌نامه شخصی از طرف NBD Group — غذای رایگان در هر سه برند</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">دریافت استوری و معرفی طبیعی — بدون اجبار به تبلیغ مستقیم</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">جمع‌آوری نظرات و سنجش واکنش بازار شیراز</div></div>
+        </div>
+        <div class="outputs">
+          <span class="output-tag">۱۰-۲۰ استوری واقعی</span>
+          <span class="output-tag">دیتای بازار</span>
+          <span class="output-tag">اعتبار اولیه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- فاز ۳ -->
+    <div class="phase">
+      <div class="phase-meta">
+        <div class="phase-num">۰۳</div>
+        <div class="phase-period">ماه ۲ و ۳</div>
+      </div>
+      <div class="phase-content">
+        <h2 class="phase-title-main">پاسپورت NBD</h2>
+        <div class="phase-subtitle">سیستم وفاداری · CRM</div>
+        <div class="tasks">
+          <div class="task"><div class="task-dot"></div><div class="task-text">طراحی و چاپ پاسپورت فیزیکی — با مهر سه برند</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">ساخت نسخه دیجیتال — لندینگ، فرم نظرسنجی، سیستم امتیاز</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">تعریف آفرها — کشبک، تخفیف ویژه، هدیه برای مشتریان وفادار</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">توزیع پاسپورت به KOL های فاز قبل — اولین نفرات سیستم</div></div>
+        </div>
+        <div class="outputs">
+          <span class="output-tag">پاسپورت فیزیکی</span>
+          <span class="output-tag">سیستم دیجیتال</span>
+          <span class="output-tag">اولین کاربران</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- فاز ۴ -->
+    <div class="phase">
+      <div class="phase-meta">
+        <div class="phase-num">۰۴</div>
+        <div class="phase-period">ماه سوم</div>
+      </div>
+      <div class="phase-content">
+        <h2 class="phase-title-main">گوریلا مارکتینگ</h2>
+        <div class="phase-subtitle">هایپ ۲ هفته‌ای · انفجار شهری</div>
+        <div class="tasks">
+          <div class="task"><div class="task-dot"></div><div class="task-text">اجرای همزمان در همه شعبات — یک هفته، یک پیام، همه جا</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">همکاری با پیج‌های قوی شیراز — محتوای مشترک، ریپست، تگ</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">فستیوال غذایی NBD — پاسپورت، مهر، کشبک، استوری</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">چالش و محتوای وایرال — مردم رو به شرکت ترغیب کن</div></div>
+        </div>
+        <div class="outputs">
+          <span class="output-tag">شناخت گروهی NBD</span>
+          <span class="output-tag">دیتابیس مشتری</span>
+          <span class="output-tag">هایپ شهری</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- فاز ۵ -->
+    <div class="phase">
+      <div class="phase-meta">
+        <div class="phase-num">۰۵</div>
+        <div class="phase-period">ماه ۴ تا ۶</div>
+      </div>
+      <div class="phase-content">
+        <h2 class="phase-title-main">رشد پایدار</h2>
+        <div class="phase-subtitle">CRM دائمی · آماده برای سرمایه‌گذار</div>
+        <div class="tasks">
+          <div class="task"><div class="task-dot"></div><div class="task-text">فعال‌سازی کامل سیستم امتیاز — هر خرید در هر سه برند امتیاز می‌گیره</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">ارسال پیام‌های شخصی‌سازی‌شده — آفر بر اساس سابقه خرید</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">تکرار KOL Seeding — دور دوم با چهره‌های جدید</div></div>
+          <div class="task"><div class="task-dot"></div><div class="task-text">گزارش کامل برای سرمایه‌گذار یا فرنچایز — اعداد واقعی</div></div>
+        </div>
+        <div class="outputs">
+          <span class="output-tag">CRM فعال</span>
+          <span class="output-tag">مشتری وفادار</span>
+          <span class="output-tag">گزارش سرمایه‌گذار</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="red-bar"></div>
+
+<style>
+.falling-word {
+  position: fixed;
+  top: -80px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: #D42B2B;
+  pointer-events: none;
+  z-index: 9999;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  user-select: none;
+}
+@keyframes fallDown {
+  0%   { transform: translateY(0) rotate(var(--rot)) scale(1); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(130vh) rotate(calc(var(--rot) * 2)) scale(0.8); opacity: 0; }
+}
+</style>
+
+<div class="cta-section">
+  <h2 class="cta-title">
+    It's time to
+    <em>Gooloop the NBD.</em>
+  </h2>
+  <p class="cta-sub">Gooloop Studio · شیراز · ۱۴۰۴</p>
+  <a class="cta-btn" href="#" id="cta-btn">شروع همکاری</a>
+</div>
+
+<footer>
+  <div class="footer-logo">GOOLOOP<span>.</span></div>
+  <div class="footer-note">NBD GROUP ROAD MAP · ۱۴۰۴ · CONFIDENTIAL</div>
+</footer>
+
+<script>
+  const phases = document.querySelectorAll('.phase');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  phases.forEach(p => observer.observe(p));
+
+  const words = [
+    'NBD', 'GOOLOOP', 'NAPLE', 'BURGERZ', 'DONERS',
+    'HYPE', 'BRAND', 'KOL', 'PASSPORT', 'FESTIVAL',
+    'SHIRAZ', 'IDENTITY', 'CRM', 'LOYALTY', 'STRATEGY',
+    'LAUNCH', 'BOLD', 'GROW', 'NOW', 'VISION',
+    'گولوپ', 'برند', 'هویت', 'شیراز', 'پاسپورت',
+    'فستیوال', 'رشد', 'هایپ', 'الان', 'قرمز'
+  ];
+  const sizes = [14, 18, 22, 28, 36, 44, 56];
+
+  function spawnWord() {
+    const el = document.createElement('span');
+    el.className = 'falling-word';
+    el.textContent = words[Math.floor(Math.random() * words.length)];
+    const size = sizes[Math.floor(Math.random() * sizes.length)];
+    const left = Math.random() * 93;
+    const rot = (Math.random() - 0.5) * 40;
+    const dur = 1.4 + Math.random() * 2;
+    el.style.cssText = `left:${left}vw;font-size:${size}px;--rot:${rot}deg;animation:fallDown ${dur}s cubic-bezier(.4,0,.6,1) forwards;opacity:${0.3 + Math.random() * 0.7}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), dur * 1000 + 200);
+  }
+
+  document.getElementById('cta-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    let count = 0;
+    const iv = setInterval(() => {
+      spawnWord();
+      if (Math.random() > 0.45) spawnWord();
+      count++;
+      if (count >= 90) clearInterval(iv);
+    }, 35);
+  });
+</script>
+
+</body>
+</html>
